@@ -260,7 +260,7 @@ async function cmdVerify() {
 
   console.log('正在调用模型...')
   const body = JSON.stringify({
-    model: 'mimo-v2.6-flash',
+    model: FALLBACK_MIMO_MODELS[0].id,
     messages: [{ role: 'user', content: 'Reply with exactly: PONG' }],
     stream: false,
   })

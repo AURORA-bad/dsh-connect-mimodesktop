@@ -15,7 +15,7 @@
 ## 安装
 
 ```bash
-dsh plugin --profile web add github:AURORA-bad/dsh-connect-MIMOdesktop
+dsh plugin --profile web add github:AURORA-bad/dsh-connect-mimodesktop
 ```
 
 装完重启 DSH。需要 Node `^22.19.0 || >=24.0.0`。
@@ -26,15 +26,15 @@ dsh plugin --profile web add github:AURORA-bad/dsh-connect-MIMOdesktop
 
 ```bash
 cd ~/.dsh/profiles/desktop
-git clone https://github.com/AURORA-bad/dsh-connect-MIMOdesktop.git
-pnpm add link:./dsh-connect-MIMOdesktop
+git clone https://github.com/AURORA-bad/dsh-connect-mimodesktop.git
+pnpm add link:./dsh-connect-mimodesktop
 ```
 
 ## 界面
 
 | 位置 | 内容 |
 | --- | --- |
-| 输入框右侧胶囊 | 额度剩余百分比，只在当前会话切到 MiMo 时出现 |
+| 输入框右侧胶囊 | 额度百分比读数，只在当前会话切到 MiMo 时出现 |
 | 设置 → MiMo | 账号池、模型开关、总开关、诊断 |
 | 左侧导航（可选） | 打开同一张设置页 |
 

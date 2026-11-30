@@ -3,7 +3,7 @@
  *
  * Three seats, one store of truth (the node half's routes):
  *
- *   1. a remaining-quota readout in the composer dock, shown **only while the
+ *   1. an allowance readout in the composer dock, shown **only while the
  *      session is routed to MiMo** — a DeepSeek turn has nothing to do with the
  *      MiMo allowance, and a figure sitting in the composer during unrelated
  *      work is noise;
@@ -58,8 +58,8 @@ window.__ModuleLoader__.load({
     // 走订阅制，`percent` 的语义（剩余 / 已用 / 周期占比）尚未用真实订阅账号
     // 核实。与其写一个可能已经不准的说明，不如只说这是 MiMo 的额度读数。
     const zh = {
-      'quota.label': 'MiMo 剩余 {percent}%',
-      'quota.title': 'MiMo 额度剩余 {percent}%',
+      'quota.label': 'MiMo 额度 {percent}%',
+      'quota.title': 'MiMo 额度读数 {percent}%',
       'quota.reset': '重置于 {date}',
       'quota.refreshing': '正在刷新 MiMo 额度',
       'nav.panel': 'MiMo',
@@ -122,8 +122,8 @@ window.__ModuleLoader__.load({
     }
 
     const en = {
-      'quota.label': 'MiMo {percent}% left',
-      'quota.title': 'MiMo quota: {percent}% remaining',
+      'quota.label': 'MiMo quota {percent}%',
+      'quota.title': 'MiMo quota reading: {percent}%',
       'quota.reset': 'Resets {date}',
       'quota.refreshing': 'Refreshing MiMo quota',
       'nav.panel': 'MiMo',
@@ -252,7 +252,7 @@ window.__ModuleLoader__.load({
     }
 
     /**
-     * Format the remaining share.
+     * Format the allowance figure.
      *
      * One decimal throughout, at most: rounding to whole percent would hide the
      * small decrements a single turn actually costs on a large allowance, which
@@ -295,7 +295,7 @@ window.__ModuleLoader__.load({
     }
 
     /**
-     * The remaining-quota pill.
+     * The allowance pill.
      *
      * Renders nothing unless the session's current route is MiMo *and* a figure
      * is available, so an unrelated conversation never grows a control for a

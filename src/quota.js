@@ -8,8 +8,8 @@
  *  "data":{"percent":99.8,"resetDate":"2026-09-30","resetAt":1790782334}}
  * ```
  *
- * That shape was measured during the desktop free-quota era, when `percent` was
- * the **remaining** share of the period's allowance rather than the used share —
+ * That shape was measured during the desktop free-quota era, when `percent`
+ * behaved as a **remaining** share of the period's allowance rather than the used share —
  * a freshly reset account read 99.8, not 0.2. `resetAt` was a Unix second
  * timestamp for the next refill, and `resetDate` its calendar day in the
  * account's own timezone.
@@ -65,7 +65,9 @@ const QUOTA_TIMEOUT_MS = 8000
 
 /**
  * @typedef {object} MiMoQuota
- * @property {number} percent - remaining share of the allowance, 0–100.
+ * @property {number} percent - the allowance figure reported by the gateway, 0–100.
+ *   The direction (remaining / used / cycle share) is not verified for subscription
+ *   accounts, so it is passed through as a bare reading and never labelled "remaining".
  * @property {number} [resetAt] - Unix seconds of the next reset.
  * @property {string} [resetDate] - calendar day of the next reset.
  * @property {number} fetchedAt - Unix milliseconds when this reading was taken.
@@ -99,7 +101,7 @@ export function parseQuota(value) {
 }
 
 /**
- * Reads the account's remaining quota through an established session, caching
+ * Reads the account's allowance through an established session, caching
  * both successes and failures.
  */
 export class MiMoQuotaReader {
@@ -145,7 +147,7 @@ export class MiMoQuotaReader {
   }
 
   /**
-   * Read the remaining quota, using the cache when it is still fresh.
+   * Read the allowance figure, using the cache when it is still fresh.
    *
    * @param {object} [options] - read options.
    * @param {boolean} [options.force] - bypass a cached success.

@@ -31,7 +31,7 @@ export const name = 'llm-mimo'
 /** The model registry required before the provider can register. */
 export const inject = ['llm']
 
-/** Exact Fetch route the browser half reads the remaining quota from. */
+/** Exact Fetch route the browser half reads the allowance figure from. */
 export const QUOTA_ROUTE = '/api/mimo.quota'
 
 /** Settings route: read the settings document, write one field. */
@@ -147,7 +147,7 @@ export function apply(ctx, config) {
    */
   let rosterFetchedFor
 
-  // Reads the account's remaining quota. The getter keeps it
+  // Reads the account's allowance. The getter keeps it
   // pointed at whatever session is current, so a credential swap is picked up
   // without rebuilding the reader.
   const quota = new MiMoQuotaReader({ getSession: () => session })
@@ -357,7 +357,7 @@ export function apply(ctx, config) {
     timers.length = 0
   })
 
-  // Serve the remaining quota to the browser half.
+  // Serve the allowance reading to the browser half.
   //
   // `connection.fetch.register` puts an exact path behind the same
   // browser-session fence every other `/api` route sits behind, so the client
