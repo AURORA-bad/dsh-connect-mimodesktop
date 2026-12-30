@@ -252,4 +252,19 @@ await check('the plugin entry imports and declares its surface', () => {
   console.log('  skip  entry import — host packages not installed in this checkout')
 }
 
+// ---- host compatibility ----------------------------------------------------
+await check('manifest admits DSH 0.4.0-rc.2 and excludes 0.5.0', () => {
+  const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
+  assert.equal(pkg.engines.dsh, '>=0.2.1-rc.2 <0.5.0-0')
+  for (const [name, range] of Object.entries(pkg.peerDependencies)) {
+    if (name.startsWith('@deepseek-ai/dsh-')) assert.equal(range, '>=0.2.1-rc.2 <0.5.0-0', name)
+  }
+})
+
+await check('built client bundle matches src/client.js', () => {
+  const source = readFileSync(new URL('../src/client.js', import.meta.url), 'utf8').trimEnd()
+  const built = readFileSync(new URL('../lib/client.js', import.meta.url), 'utf8').trimEnd()
+  assert.equal(built, source)
+})
+
 console.log(`\n${passed} checks passed`)
